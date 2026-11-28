@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-11-27T15:38:41Z",
+  "generatedAt": "2026-11-28T14:34:31Z",
   "model": "qwen3.8-flash",
   "level": "ok",
   "headline": "Tous les systèmes opérationnels, incidents récents résolus",
-  "summary": "Les quatre systèmes surveillés sont accessibles et fonctionnels. Les sept incidents enregistrés concernent des erreurs déjà corrigées en septembre et octobre. L'activité récente montre cinq achats et dix parties.",
+  "summary": "Les quatre systèmes surveillés sont accessibles avec des relevés récents. Les sept incidents listés ont été corrigés avant la date de leur survenue ou figurent dans les correctifs appliqués. L'activité récente montre une dynamique normale.",
   "actions": [],
   "usage": {
     "input": 1258,
-    "output": 73
+    "output": 83
   }
 }
