@@ -1,14 +1,12 @@
 {
-  "generatedAt": "2026-11-30T17:28:25Z",
+  "generatedAt": "2026-12-02T00:27:30Z",
   "model": "qwen3.8-flash",
-  "level": "incident",
-  "headline": "Erreur connexion Google Sheets, autres systèmes opérationnels",
-  "summary": "Le système Google Sheet Commandes est en erreur suite à une expiration probable des identifiants n8n. Les sites web et le service Brevo fonctionnent normalement avec une activité récente stable.",
-  "actions": [
-    "Renouveler les identifiants de compte Google Sheets dans n8n"
-  ],
+  "level": "ok",
+  "headline": "Tous les systèmes opérationnels, incidents récents résolus",
+  "summary": "Les quatre systèmes surveillés sont accessibles et fonctionnels. Les erreurs de signature Stripe et d'URLSearchParams ont été corrigées le 13 octobre 2026. Aucune anomalie active n'est détectée à ce jour.",
+  "actions": [],
   "usage": {
-    "input": 1294,
-    "output": 93
+    "input": 1258,
+    "output": 83
   }
 }
