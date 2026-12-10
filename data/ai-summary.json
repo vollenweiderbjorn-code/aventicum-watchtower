@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-09T19:28:23Z",
+  "generatedAt": "2026-12-10T21:25:53Z",
   "model": "qwen3.8-flash",
   "level": "ok",
   "headline": "Tous les systèmes opérationnels, incidents récents résolus ou anciens",
-  "summary": "Les quatre systèmes critiques sont accessibles avec des relevés récents. Les incidents listés concernent des erreurs déjà corrigées ou un problème de connexion Watchtower du 4 décembre sans impact actuel signalé.",
+  "summary": "Les quatre systèmes critiques (Site du jeu, Site vitrine, Brevo, Google Sheet) sont accessibles avec des relevés récents. Les incidents listés concernent des erreurs déjà corrigées ou un problème de connexion Watchtower datant du 4 décembre, sans impact actuel sur le service.",
   "actions": [],
   "usage": {
     "input": 1315,
-    "output": 77
+    "output": 96
   }
 }
