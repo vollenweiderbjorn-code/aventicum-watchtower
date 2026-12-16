@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-16T01:36:32Z",
+  "generatedAt": "2026-12-16T16:20:23Z",
   "model": "qwen3.8-flash",
   "level": "ok",
   "headline": "Tous les systèmes opérationnels, incidents récents résolus ou anciens",
-  "summary": "Les quatre services critiques sont accessibles et fonctionnels. Les erreurs de signature Stripe et d'URLSearchParams ont été corrigées en octobre. L'incident de connexion du 4 décembre reste isolé sans impact actuel sur la disponibilité.",
+  "summary": "Les quatre services critiques (Sites, Brevo, Google Sheet) sont accessibles avec des relevés de moins de 20 minutes. Les erreurs de signature Stripe et d'URLSearchParams figurent dans la liste des correctifs déjà appliqués en octobre. L'incident Watchtower du 4 décembre reste isolé sans impact actuel sur le flux.",
   "actions": [],
   "usage": {
     "input": 1315,
-    "output": 82
+    "output": 106
   }
 }
