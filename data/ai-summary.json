@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-17T11:56:46Z",
+  "generatedAt": "2026-12-18T11:38:54Z",
   "model": "qwen3.8-flash",
   "level": "ok",
   "headline": "Tous les systèmes opérationnels, incidents récents résolus ou anciens",
-  "summary": "Les quatre systèmes critiques (sites, emails, commandes) sont accessibles avec des relevés récents. Les incidents listés concernent des erreurs déjà corrigées ou des événements antérieurs à la date de correction applicable.",
+  "summary": "Les quatre systèmes surveillés sont accessibles et fonctionnels avec des relevés récents. Les incidents listés concernent des erreurs déjà corrigées ou des événements antérieurs à la date de correction applicable.",
   "actions": [],
   "usage": {
     "input": 1315,
-    "output": 79
+    "output": 76
   }
 }
