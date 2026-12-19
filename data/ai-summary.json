@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-18T11:38:54Z",
+  "generatedAt": "2026-12-19T11:03:18Z",
   "model": "qwen3.8-flash",
   "level": "ok",
   "headline": "Tous les systèmes opérationnels, incidents récents résolus ou anciens",
-  "summary": "Les quatre systèmes surveillés sont accessibles et fonctionnels avec des relevés récents. Les incidents listés concernent des erreurs déjà corrigées ou des événements antérieurs à la date de correction applicable.",
+  "summary": "Les quatre systèmes surveillés sont accessibles et fonctionnels avec des relevés à jour. Les incidents listés concernent des erreurs déjà corrigées ou des événements antérieurs au dernier correctif appliqué. L'activité récente montre un flux normal de commandes et de parties.",
   "actions": [],
   "usage": {
     "input": 1315,
-    "output": 76
+    "output": 90
   }
 }
