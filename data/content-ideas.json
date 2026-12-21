@@ -1,81 +1,74 @@
 {
-  "generatedAt": "2026-12-14T22:58:44Z",
+  "generatedAt": "2026-12-21T13:17:19Z",
   "model": "qwen3.8-max",
   "posts": [
     {
-      "titre": "Un cadeau de Noël qui fait marcher",
+      "titre": "Le prix d'une sortie ensemble",
       "plateforme": "Facebook",
-      "texte": "En décembre, je cherche souvent des idées de cadeaux qui ne finissent pas dans un tiroir. Avec Aventicum Quest, vous offrez un code valable douze mois. Adulte 12 francs, enfant 8 francs, ou le forfait famille à 35 francs pour cinq personnes. C'est une balade de deux heures à travers huit stations, à faire quand la météo vous convient. Le point de départ est place de l'Église, devant l'Hôtel de Ville. On offre du temps ensemble dans les rues d'Avenches.",
+      "texte": "On me demande souvent ce que coûte une partie. J'ai voulu que ça reste simple. Pour un adulte, c'est 12 francs. Pour les jeunes de 5 à 17 ans, 8 francs. Si vous venez à plusieurs, le forfait famille à 35 francs couvre jusqu'à cinq personnes. L'idée, c'est que le budget ne soit pas un frein pour sortir et chercher ensemble dans les rues d'Avenches.",
       "hashtags": [
         "#Avenches",
-        "#IdéeCadeau",
-        "#Vaud",
-        "#Noël"
-      ],
-      "visuel": "Une photo prise depuis la place de l'Église montrant l'Hôtel de Ville avec quelques décorations de Noël visibles dans la rue.",
-      "moment": "mercredi en début de soirée"
-    },
-    {
-      "titre": "Le théâtre romain attend vos équipes",
-      "plateforme": "Instagram",
-      "texte": "Aventicum était la capitale de l'Helvétie romaine. Quand j'ai préparé les huit stations du parcours, je passais souvent près des vestiges. On oublie facilement qu'on marche sur une ancienne ville importante. Ce jeu de piste dure environ 120 minutes et se joue en équipe. Vous recevez un code par commande, disponible en plusieurs langues. Les enfants de 5 à 17 ans participent pour 8 francs, et c'est gratuit sous 5 ans. Venez observer les pierres autrement.",
-      "hashtags": [
-        "#Aventicum",
-        "#HistoireRomaine",
-        "#JeuDePiste",
-        "#SuisseRomande",
-        "#Avenches"
-      ],
-      "visuel": "Une photo large des gradins du théâtre romain d'Avenches sous la lumière douce de décembre.",
-      "moment": "samedi matin"
-    },
-    {
-      "titre": "Je règle tout seul depuis Avenches",
-      "plateforme": "Facebook",
-      "texte": "Gérer Aventicum Quest seul demande de l'organisation. Je m'occupe de chaque commande, j'envoie les codes et je réponds à vos messages. J'ai voulu que ce soit simple : un code par commande, valable douze mois. Le départ se fait place de l'Église, à l'Hôtel de Ville. Pas besoin de matériel compliqué, juste votre équipe et l'envie de chercher pendant deux heures à travers huit stations. C'est mon projet ici, à Avenches, et je suis content de le partager avec vous.",
-      "hashtags": [
-        "#EntrepreneurLocal",
-        "#Avenches",
+        "#SortieFamille",
         "#Vaud",
         "#JeuDePiste"
       ],
-      "visuel": "Une photo de Bjorn de dos ou de profil, marchant sur un trottoir d'Avenches avec un carnet à la main.",
-      "moment": "lundi en fin de matinée"
+      "visuel": "Une photo de la place de l'Église prise au niveau du sol, avec des chaussures de marche de différentes tailles visibles sur les pavés.",
+      "moment": "mercredi en début de soirée"
     },
     {
-      "titre": "Sortir en équipe malgré le froid",
+      "titre": "Tout se passe dehors chez nous",
       "plateforme": "Instagram",
-      "texte": "Décembre raccourcit les journées, mais on peut encore jouer dehors. Le parcours Aventicum Quest se fait entièrement en plein air, à votre rythme. Comptez environ 120 minutes pour relier les huit stations depuis la place de l'Église. À 35 francs le forfait famille pour jusqu'à cinq personnes, ou 12 francs par adulte, c'est une sortie accessible. On s'habille chaudement et on avance ensemble. Le code reçu est valable douze mois, donc aucune pression sur la date.",
+      "texte": "Pas de salle, pas d'écran. Aventicum Quest se joue entièrement en plein air. On part de la place de l'Église, devant l'Hôtel de Ville, et on suit les huit stations à travers Avenches. Je tenais à ce format parce que notre ville se découvre en marchant. C'est dehors qu'on voit les détails qu'on rate d'habitude. Prévoyez environ deux heures et habillez-vous selon la saison.",
       "hashtags": [
-        "#SortirEnFamille",
         "#Avenches",
         "#PleinAir",
-        "#Vaud"
+        "#Helvetie",
+        "#Romandie"
       ],
-      "visuel": "Une photo d'une ruelle pavée d'Avenches avec une lumière rasante typique d'une après-midi d'hiver.",
-      "moment": "jeudi en milieu d'après-midi"
+      "visuel": "Une vue large de la rue principale d'Avenches sans personne au centre, montrant les façades et le ciel d'hiver.",
+      "moment": "samedi matin tôt"
     },
     {
-      "titre": "Parler d'Aventicum en plusieurs langues",
+      "titre": "Pourquoi je propose plusieurs langues",
       "plateforme": "Facebook",
-      "texte": "Avenches attire des visiteurs de partout. Quand j'ai conçu Aventicum Quest, je voulais que le jeu soit disponible en plusieurs langues. Chacun reçoit son code par commande et peut jouer avec ses proches. Le parcours compte huit stations, part de la place de l'Église et dure environ 120 minutes. C'est pensé pour les équipes : adultes à 12 francs, enfants de 5 à 17 ans à 8 francs, gratuit sous 5 ans. Une façon de découvrir la capitale de l'Helvétie romaine à son propre rythme.",
+      "texte": "Aventicum était la capitale de l'Helvétie romaine. Des gens de partout s'y croisaient. Quand j'ai construit le jeu de piste, il m'a semblé naturel de le rendre disponible en plusieurs langues. Je veux que ceux qui visitent notre région puissent jouer avec les mêmes indices que nous. Que vous habitiez la Broye ou que vous veniez d'ailleurs, les règles sont les mêmes pour tout le monde.",
       "hashtags": [
-        "#Aventicum",
         "#Avenches",
-        "#TourismeLocal",
-        "#JeuDePiste",
-        "#SuisseRomande"
+        "#Aventicum",
+        "#TourismeVaud",
+        "#JeuDePiste"
       ],
-      "visuel": "Une photo de l'Hôtel de Ville d'Avenches prise légèrement en contre-plongée depuis la place de l'Église.",
-      "moment": "dimanche en fin de matinée"
+      "visuel": "Un gros plan sur une plaque de rue bilingue ou un panneau ancien dans le centre d'Avenches.",
+      "moment": "lundi midi"
+    },
+    {
+      "titre": "Les enfants mènent la recherche",
+      "plateforme": "Instagram",
+      "texte": "Dans une équipe, ce n'est pas toujours l'adulte qui trouve la réponse. Sur nos huit stations, il faut observer, compter, lire. Les enfants dès 5 ans ont souvent l'oeil plus vif que nous. C'est pour ça que j'ai fixé leur participation à 8 francs. Ils font vraiment partie du jeu. On part de la place de l'Église et chacun cherche à son rythme pendant près de deux heures.",
+      "hashtags": [
+        "#Avenches",
+        "#Enfants",
+        "#SortirEnFamille",
+        "#Vaud"
+      ],
+      "visuel": "Une photo prise à hauteur d'enfant montrant le bas de la façade de l'Hôtel de Ville depuis la place de l'Église.",
+      "moment": "jeudi après l'école vers 16h30"
+    },
+    {
+      "titre": "Ce que je vérifie chaque semaine",
+      "plateforme": "Facebook",
+      "texte": "Je gère Aventicum Quest seul. Chaque semaine, je refais le parcours des huit stations pour vérifier que tout est en place. Un indice effacé, un chantier qui bloque le passage, ça change tout. Je pars toujours de la place de l'Église et je compte mes pas. Ce travail de terrain me permet de savoir exactement ce que vous verrez en jouant. C'est ma manière de garder le jeu fiable toute l'année.",
+      "hashtags": [
+        "#Avenches",
+        "#Coulisses",
+        "#EntrepreneurLocal",
+        "#Broye"
+      ],
+      "visuel": "Une photo de mes chaussures de marche posées sur les pavés anciens près d'un mur de pierre d'Avenches.",
+      "moment": "vendredi fin d'après-midi"
     }
   ],
   "history": [
-    "Un code valable toute une année",
-    "Marcher deux heures à plusieurs",
-    "Les plus petits marchent gratuitement",
-    "Le point de départ sur la place",
-    "Lire les pierres de notre ville",
     "Le défi entre amis à Avenches",
     "Pourquoi j'ai choisi huit stations",
     "Un dimanche en famille dehors",
@@ -85,10 +78,15 @@
     "Ce que j'ai appris sur Aventicum",
     "Votre prochain défi entre amis",
     "Douze mois pour trouver le moment",
-    "Créer un jeu dans ma propre ville"
+    "Créer un jeu dans ma propre ville",
+    "Un cadeau de Noël qui fait marcher",
+    "Le théâtre romain attend vos équipes",
+    "Je règle tout seul depuis Avenches",
+    "Sortir en équipe malgré le froid",
+    "Parler d'Aventicum en plusieurs langues"
   ],
   "usage": {
-    "input": 812,
-    "output": 982
+    "input": 820,
+    "output": 858
   }
 }
