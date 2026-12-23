@@ -1,56 +1,65 @@
 {
-  "generatedAt": "2026-12-16T16:18:20Z",
+  "generatedAt": "2026-12-23T12:40:05Z",
   "model": "qwen3.8-max",
   "source": "avenches.ch/agenda",
   "pistes": [
     {
-      "titre": "Village de Noël",
-      "quand": "16 décembre 2026",
+      "titre": "Avenches Rams",
+      "quand": "27 décembre 2026",
       "lieu": "Avenches",
-      "pourquoi": "Le Village de Noël attire les familles et les groupes sur la place de l'Eglise durant tout le mois de décembre, ce qui est idéal pour vendre des bons cadeaux Aventicum Quest pour les fêtes.",
-      "action": "Bjorn devrait contacter Avenches Tourisme au +41 26 676 99 22 ou par courriel à info@avenches.ch pour demander s'il peut tenir un petit stand ou déposer des flyers proposant le jeu comme idée de cadeau de Noël.",
+      "pourquoi": "Ce jeu de cartes traditionnel des fêtes rassemble des groupes d'amis et de familles, un public idéal pour proposer Aventicum Quest comme activité ludique complémentaire ou offrir des bons cadeaux.",
+      "action": "Bjorn devrait se rendre sur place pour distribuer des flyers présentant le jeu comme idée de sortie entre amis après les fêtes et promouvoir les bons cadeaux à offrir pour la nouvelle année.",
       "priorite": "haute",
-      "url": "https://www.avenches.ch/events/village-de-noel/"
-    },
-    {
-      "titre": "Animations de Noël pour les enfants",
-      "quand": "16 décembre 2026",
-      "lieu": "Avenches",
-      "pourquoi": "Ces animations ciblent directement les familles avec enfants tous les mercredis aux samedis de décembre, soit le public principal d'Aventicum Quest.",
-      "action": "Bjorn pourrait publier une annonce sur les réseaux sociaux d'Aventicum Quest invitant les parents présents aux animations à offrir une partie du jeu de piste en cadeau sous le sapin.",
-      "priorite": "haute",
-      "url": "https://www.avenches.ch/events/animations-de-noel-pour-les-enfants/"
+      "url": "https://www.avenches.ch/events/avenches-rams/"
     },
     {
       "titre": "Exposition – Au boulot! Vies et métiers d’Aventicum",
-      "quand": "16 décembre 2026",
+      "quand": "23 décembre 2026",
       "lieu": "Avenches",
-      "pourquoi": "Cette exposition du Musée romain d'Avenches touche directement au thème de la Rome antique et attire les passionnés de patrimoine et d'histoire locale.",
-      "action": "Bjorn devrait se rendre au Musée romain pour proposer de laisser des cartes postales promotionnelles du jeu de piste à l'accueil, afin de toucher les visiteurs intéressés par Aventicum.",
+      "pourquoi": "Cette exposition du Musée romain attire directement les passionnés de Rome antique et de patrimoine, soit la cible principale du jeu de piste Aventicum Quest.",
+      "action": "Bjorn devrait contacter le Musée romain d'Avenches pour demander l'autorisation de déposer des flyers à l'accueil ou proposer un partenariat croisé avec les visiteurs de l'exposition.",
       "priorite": "haute",
       "url": "https://www.avenches.ch/events/exposition-au-boulot-vies-et-metiers-daventicum/"
     },
     {
-      "titre": "Marché de Noël de la SCAI",
-      "quand": "19 décembre 2026",
+      "titre": "Les Apéritifs du Jeudi",
+      "quand": "14 janvier 2027",
       "lieu": "Avenches",
-      "pourquoi": "Ce marché rassemble les habitants et visiteurs autour de l'artisanat et des produits régionaux, offrant une belle vitrine pour promouvoir une activité locale originale comme bon cadeau.",
-      "action": "Bjorn devrait contacter la SCAI via Avenches Tourisme pour savoir s'il peut louer un espace afin de présenter Aventicum Quest comme idée de sortie en famille ou entre amis pour les fêtes.",
+      "pourquoi": "Cette conférence mensuelle organisée par le Site et musée romains d'Avenches et l'Association Pro Aventico réunit des personnes intéressées par l'histoire locale et la vie des habitants d'Aventicum.",
+      "action": "Bjorn devrait assister à cette conférence pour réseauter avec les membres de Pro Aventico et présenter brièvement son jeu de piste aux participants à la fin de la rencontre.",
       "priorite": "moyenne",
-      "url": "https://www.avenches.ch/events/marche-de-noel-davenches/"
+      "url": "https://www.avenches.ch/events/les-aperitifs-du-jeudi/"
+    },
+    {
+      "titre": "Dine and Light au chalet",
+      "quand": "8 janvier 2027",
+      "lieu": "Avenches",
+      "pourquoi": "Cet événement culinaire hivernal attire des groupes d'amis et des familles cherchant une expérience conviviale, ce qui correspond au profil des joueurs d'Aventicum Quest.",
+      "action": "Bjorn pourrait publier sur les réseaux sociaux une suggestion invitant les participants de cet événement à prolonger leur sortie en équipe avec le jeu de piste dans la vieille ville.",
+      "priorite": "basse",
+      "url": "https://www.avenches.ch/events/dine-and-light-au-chalet/"
     },
     {
       "titre": "Morat Festival des Lumières",
       "quand": "20 janvier 2027",
       "lieu": "Murten",
-      "pourquoi": "Cet événement immersif dans la vieille ville voisine attire de nombreux groupes d'amis et familles de la région, parfaits pour découvrir une nouvelle activité de plein air.",
-      "action": "Bjorn pourrait distribuer des flyers aux visiteurs venant d'Avenches ou publier un message ciblé sur les réseaux sociaux pour proposer le jeu de piste comme prolongement de leur visite dans la région.",
-      "priorite": "basse",
+      "pourquoi": "Ce festival immersif attire de nombreuses familles et groupes d'amis de toute la région, offrant une belle vitrine pour faire connaître le jeu situé dans la commune voisine d'Avenches.",
+      "action": "Bjorn devrait tenir un petit stand informatif ou distribuer des flyers près du festival pour inciter les visiteurs à découvrir Avenches via le jeu de piste lors de leur séjour dans la région.",
+      "priorite": "moyenne",
       "url": "https://www.avenches.ch/events/morat-festival-des-lumieres/"
+    },
+    {
+      "titre": "Carnaval avenchois",
+      "quand": "12 mars 2027",
+      "lieu": "Avenches",
+      "pourquoi": "Le carnaval anime la ville avec des cortèges et des Guggenmusiks, attirant massivement les familles et les groupes d'amis qui constituent le cœur de cible du jeu.",
+      "action": "Bjorn devrait organiser une session découverte ou installer un point d'information sur le parcours du cortège pour inscrire des équipes directement sur place.",
+      "priorite": "haute",
+      "url": "https://www.avenches.ch/events/35e-carnaval-avenchois/"
     }
   ],
   "usage": {
-    "input": 7802,
-    "output": 714
+    "input": 7766,
+    "output": 821
   }
 }
