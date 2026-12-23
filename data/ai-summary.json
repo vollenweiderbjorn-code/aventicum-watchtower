@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-22T12:59:26Z",
+  "generatedAt": "2026-12-23T12:43:53Z",
   "model": "qwen3.8-flash",
   "level": "ok",
   "headline": "Tous les systèmes opérationnels, incidents récents résolus ou anciens",
-  "summary": "Les quatre systèmes critiques sont accessibles et fonctionnels avec des relevés récents. Les incidents listés concernent des erreurs déjà corrigées ou anciennes, sans problème actif détecté actuellement.",
+  "summary": "Les quatre systèmes critiques sont accessibles avec des relevés de moins de 45 minutes. Les incidents listés concernent des erreurs déjà corrigées en octobre et septembre, ou un problème de connexion Watchtower du 4 décembre sans récurrence récente.",
   "actions": [],
   "usage": {
     "input": 1315,
-    "output": 74
+    "output": 86
   }
 }
