@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-24T12:50:02Z",
+  "generatedAt": "2026-12-25T12:40:25Z",
   "model": "qwen3.8-flash",
   "level": "ok",
   "headline": "Tous les systèmes opérationnels, incidents récents résolus ou anciens",
-  "summary": "Les quatre systèmes critiques (sites, Brevo, Google Sheet) sont accessibles et fonctionnels. Les relevés datent de moins de 50 minutes, assurant une surveillance à jour. Aucun incident technique actif n'est détecté, les erreurs listées étant soit corrigées, soit trop anciennes pour être considérées comme courantes.",
+  "summary": "Les quatre systèmes critiques (sites, Brevo, Google Sheet) sont en état de fonctionnement normal. Les relevés datent de moins de 45 minutes, assurant une surveillance à jour. Aucun incident actif n'est détecté, les erreurs signalées ayant été corrigées ou étant trop anciennes pour nécessiter une action immédiate.",
   "actions": [],
   "usage": {
     "input": 1315,
-    "output": 105
+    "output": 106
   }
 }
