@@ -28,7 +28,7 @@ from pathlib import Path
 
 STATUS_URL = os.environ.get(
     "STATUS_URL",
-    "https://n8n-production-9874d.up.railway.app/webhook/aventicum-watchtower-status",
+    "https://aventicum-quest-api.vollenweiderbjorn.workers.dev/webhook/aventicum-watchtower-status",
 )
 BASE_URL = os.environ.get(
     "QWEN_BASE_URL", "https://dashscope-intl.aliyuncs.com/compatible-mode/v1"

@@ -715,7 +715,7 @@
 (function(){
   "use strict";
 
-  var STATUS_URL = "https://n8n-production-9874d.up.railway.app/webhook/aventicum-watchtower-status";
+  var STATUS_URL = "https://aventicum-quest-api.vollenweiderbjorn.workers.dev/webhook/aventicum-watchtower-status";
   var REFRESH_MS = 60000;
   var TICK_MS = 30000;               // rafraîchit les heures relatives sans refetch
   var STALE_MS = 90 * 60 * 1000;     // relevé plus vieux que 90 min = surveillance en retard
@@ -1378,7 +1378,7 @@
   window.addEventListener("online", function(){ setBanner(""); refresh(); });
 
   // --- Chat avec Qwen (via n8n : la clé Alibaba n'est jamais dans cette page) ---
-  var CHAT_URL = "https://n8n-production-9874d.up.railway.app/webhook/aventicum-watchtower-chat";
+  var CHAT_URL = "https://aventicum-quest-api.vollenweiderbjorn.workers.dev/webhook/aventicum-watchtower-chat";
   var CODE_KEY = "aq-watchtower-chat-code";
   var MODE_KEY = "aq-watchtower-chat-mode";
   var MAX_SENT = 12;                  // derniers messages envoyés au modèle
