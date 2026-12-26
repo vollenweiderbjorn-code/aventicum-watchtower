@@ -3,7 +3,7 @@
   "model": "qwen3.8-flash",
   "level": "ok",
   "headline": "Tous les systèmes opérationnels, incidents récents résolus ou anciens",
-  "summary": "Les quatre systèmes critiques (sites, Brevo, Google Sheet) sont en état de fonctionnement normal. Les relevés datent de moins de 45 minutes, assurant une surveillance à jour. Aucun incident actif n'est détecté, les erreurs signalées ayant été corrigées ou étant trop anciennes pour nécessiter une action immédiate.",
+  "summary": "Les quatre systèmes critiques (sites, emails et commandes) sont en état de fonctionnement normal. Les relevés datent de moins de 45 minutes, assurant une surveillance à jour. Aucun incident actif n'est détecté, les erreurs signalées ayant été corrigées ou étant trop anciennes pour nécessiter une action immédiate.",
   "actions": [],
   "usage": {
     "input": 1315,

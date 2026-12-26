@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Agent de diagnostic des erreurs d'Aventicum Quest, rédigé par Qwen.
 
-Lit l'état du Watchtower (le même webhook que le dashboard), regroupe les incidents,
+Lit l'état public du serveur Cloudflare (sans ventes ni données client), regroupe les incidents,
 et demande à Qwen une cause probable et un correctif pour chaque problème.
 Écrit data/error-report.json (affiché sur le dashboard).
 
@@ -24,7 +24,7 @@ from pathlib import Path
 
 STATUS_URL = os.environ.get(
     "STATUS_URL",
-    "https://aventicum-quest-api.vollenweiderbjorn.workers.dev/webhook/aventicum-watchtower-status",
+    "https://aventicum-quest-api.vollenweiderbjorn.workers.dev/aventicum-watchtower-status",
 )
 BASE_URL = os.environ.get(
     "QWEN_BASE_URL", "https://dashscope-intl.aliyuncs.com/compatible-mode/v1"
@@ -38,28 +38,12 @@ LONG_TOKEN_RE = re.compile(r"\b[A-Za-z0-9_\-]{28,}\b")
 
 # Correctifs déjà appliqués. Qwen ne doit pas relancer l'alerte pour ces erreurs anciennes.
 # A compléter à la main quand un problème est réglé : {"motif": ..., "corrige_le": ..., "note": ...}
-KNOWN_FIXES = [
-    {
-        "motif": "URLSearchParams is not defined",
-        "corrige_le": "2026-10-13",
-        "note": "Le code du nœud Générer Code AQUILA n'utilise plus URLSearchParams.",
-    },
-    {
-        "motif": "Signature invalide, requête rejetée",
-        "corrige_le": "2026-10-13",
-        "note": "La signature Stripe est maintenant calculée sur le corps brut de la requête.",
-    },
-    {
-        "motif": "The connection timed out (Notifier Problème)",
-        "corrige_le": "2026-09-21",
-        "note": "Coupure ponctuelle du service de notification, sans récidive.",
-    },
-]
+KNOWN_FIXES = []
 
 SYSTEM_PROMPT = (
     "Tu es l'ingénieur de fiabilité d'Aventicum Quest, un jeu de piste vendu en ligne. "
-    "Pile technique : paiement Stripe, automatisations n8n hébergées sur Railway, emails Brevo, "
-    "tableau Google Sheets des commandes, notifications OneSignal, sites sur GitHub Pages. "
+    "Pile technique : paiement Stripe, serveur Cloudflare Worker avec base D1 (commandes, codes, "
+    "contrôles toutes les 5 minutes), emails Brevo, notifications OneSignal, sites sur GitHub Pages. "
     "Tu reçois en JSON : l'état des systèmes, les incidents récents regroupés (avec leur dernière "
     "date en UTC) et la liste des correctifs déjà appliqués. "
     "Règles : base-toi uniquement sur les données reçues. Un incident dont le motif figure dans "
@@ -67,8 +51,8 @@ SYSTEM_PROMPT = (
     "est 'probablement_resolu'. Un incident identique après la date de correction est 'nouveau' "
     "et grave. Un incident sans correctif connu est 'a_surveiller' ou 'nouveau' selon son âge "
     "(moins de 48 h = nouveau). Donne la cause comme une hypothèse, et un correctif précis en "
-    "une phrase que Bjorn peut appliquer dans n8n. Les achats et la livraison du code client "
-    "(Stripe, Générer Code, Brevo) sont critiques. Pas d'émojis, pas de tirets cadratins.\n"
+    "une phrase que Bjorn peut appliquer dans Cloudflare, Stripe ou Brevo. Les achats et la livraison du code client "
+    "(Stripe, Worker, Brevo) sont critiques. Pas d'émojis, pas de tirets cadratins.\n"
     "Réponds UNIQUEMENT par un objet JSON :\n"
     '  "severite": "ok" | "a_surveiller" | "urgent" ;\n'
     '  "titre": phrase de 90 caractères maximum ;\n'

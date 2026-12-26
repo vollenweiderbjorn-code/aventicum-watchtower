@@ -2,7 +2,7 @@
 """Résumé quotidien du Watchtower, rédigé par Qwen (Alibaba Cloud Model Studio).
 
 Étapes :
-  1. récupère l'état courant sur le webhook n8n (le même que celui du dashboard) ;
+  1. récupère l'état public du serveur Cloudflare (sans ventes ni données client) ;
   2. en tire un digest SANS données personnelles (pas d'emails, pas de codes de jeu) ;
   3. demande à Qwen un court résumé en JSON ;
   4. écrit data/ai-summary.json, que le dashboard affiche.
@@ -13,7 +13,7 @@ Variables d'environnement :
   DASHSCOPE_API_KEY  (obligatoire) clé API Alibaba Model Studio, région Singapour
   QWEN_MODEL         (optionnel)   défaut : qwen3.8-flash
   QWEN_BASE_URL      (optionnel)   défaut : https://dashscope-intl.aliyuncs.com/compatible-mode/v1
-  STATUS_URL         (optionnel)   défaut : webhook n8n du Watchtower
+  STATUS_URL         (optionnel)   défaut : statut public du serveur Cloudflare
 """
 
 import json
@@ -28,7 +28,7 @@ from pathlib import Path
 
 STATUS_URL = os.environ.get(
     "STATUS_URL",
-    "https://aventicum-quest-api.vollenweiderbjorn.workers.dev/webhook/aventicum-watchtower-status",
+    "https://aventicum-quest-api.vollenweiderbjorn.workers.dev/aventicum-watchtower-status",
 )
 BASE_URL = os.environ.get(
     "QWEN_BASE_URL", "https://dashscope-intl.aliyuncs.com/compatible-mode/v1"
@@ -49,11 +49,7 @@ EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 LONG_TOKEN_RE = re.compile(r"\b[A-Za-z0-9_\-]{28,}\b")  # clés, jetons, identifiants longs
 
 # Correctifs déjà appliqués (même liste que scripts/error_agent.py) : évite les fausses alertes.
-KNOWN_FIXES = [
-    {"motif": "URLSearchParams is not defined", "corrige_le": "2026-10-13"},
-    {"motif": "Signature invalide, requête rejetée", "corrige_le": "2026-10-13"},
-    {"motif": "The connection timed out (Notifier Problème)", "corrige_le": "2026-09-21"},
-]
+KNOWN_FIXES = []  # {"motif": "...", "corrige_le": "AAAA-MM-JJ"}
 
 MAX_ERRORS_SENT = 8
 MAX_TEXT = 220
@@ -95,15 +91,6 @@ def build_digest(status):
             }
         )
 
-    plays = status.get("plays") or []
-    achats = [p for p in plays if p.get("eventType") == "achat"]
-    parties = [p for p in plays if p.get("eventType") != "achat"]
-    langues = {}
-    for p in plays:
-        lg = (p.get("langue") or "").lower()
-        if lg:
-            langues[lg] = langues.get(lg, 0) + 1
-
     errors = []
     for e in (status.get("errors") or [])[:MAX_ERRORS_SENT]:
         errors.append(
@@ -120,11 +107,6 @@ def build_digest(status):
         "genere_a": status.get("generatedAt"),
         "correctifs_deja_appliques": KNOWN_FIXES,
         "systemes": checks,
-        "activite_recente": {
-            "achats": len(achats),
-            "parties": len(parties),
-            "langues": langues,
-        },
         "incidents_recents": errors,
         "nombre_incidents_total": len(status.get("errors") or []),
     }
@@ -137,7 +119,8 @@ SYSTEM_PROMPT = (
     '  "headline": une phrase de 90 caractères maximum résumant la situation ;\n'
     '  "summary": 2 à 3 phrases claires en français, ton sobre et factuel ;\n'
     '  "actions": liste de 0 à 3 actions concrètes à faire (liste vide si tout va bien).\n'
-    "Règles : n'utilise que les données reçues, n'invente rien. Si un système est en erreur, "
+    "Règles : n'utilise que les données reçues, n'invente rien. Le résumé est public : tu ne reçois pas les ventes, "
+    "n'en parle pas. Si un système est en erreur, "
     "dis lequel et propose une cause probable en la présentant comme une hypothèse. "
     "Signale un relevé vieux de plus de 90 minutes comme surveillance en retard. "
     "Tous les horodatages sont en UTC. "
@@ -254,10 +237,10 @@ def main():
                 "level": "unreachable",
                 "headline": "Poste de contrôle injoignable",
                 "summary": (
-                    "Le webhook n8n du Watchtower n'a pas répondu au moment du résumé. "
-                    "Le serveur n8n sur Railway est peut-être arrêté."
+                    "Le serveur du Watchtower n'a pas répondu au moment du résumé. "
+                    "Cloudflare a peut-être une panne."
                 ),
-                "actions": ["Vérifier que le service n8n tourne sur Railway."],
+                "actions": ["Regarder cloudflarestatus.com, puis le Worker aventicum-quest-api dans Cloudflare."],
             }
         )
         return 0

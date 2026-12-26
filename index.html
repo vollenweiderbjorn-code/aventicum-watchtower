@@ -14,7 +14,6 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Watchtower">
 
-<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 
 <style>
   :root{
@@ -592,7 +591,7 @@
   </div>
 
   <div class="subscribe-row">
-    <button class="subscribe" id="subscribeBtn">Activer les notifications</button>
+    <button class="subscribe" id="subscribeBtn">Entrer le code d'accès</button>
   </div>
 
   <div class="banner" id="banner" role="alert"></div>
@@ -715,7 +714,8 @@
 (function(){
   "use strict";
 
-  var STATUS_URL = "https://aventicum-quest-api.vollenweiderbjorn.workers.dev/webhook/aventicum-watchtower-status";
+  var API = "https://aventicum-quest-api.vollenweiderbjorn.workers.dev";
+  var STATUS_URL = API + "/aventicum-watchtower-status";
   var REFRESH_MS = 60000;
   var TICK_MS = 30000;               // rafraîchit les heures relatives sans refetch
   var STALE_MS = 90 * 60 * 1000;     // relevé plus vieux que 90 min = surveillance en retard
@@ -1007,7 +1007,16 @@
     var list = document.getElementById("playsList");
     var count = document.getElementById("playsCount");
     list.innerHTML = "";
-    if(!plays || plays.length === 0){
+    if(!plays){                       // le serveur ne les donne qu'avec le code d'accès
+      list.appendChild(el("div","empty","Protégé par le code d'accès."));
+      var open = document.createElement("button");
+      open.type = "button"; open.className = "post-copy"; open.textContent = "Entrer le code";
+      open.addEventListener("click", askCode);
+      list.appendChild(open);
+      count.textContent = "—";
+      return;
+    }
+    if(plays.length === 0){
       list.appendChild(el("div","empty","Aucun mouvement pour l'instant — la garnison est tranquille."));
       count.textContent = "0";
       return;
@@ -1094,7 +1103,7 @@
       status.className = "hero-status warn";
       status.innerHTML = '<span class="dot warn"></span>Surveillance en retard';
       sub.textContent = "Dernier relevé " + (timeAgo(info.newestIso) || "inconnu")
-        + " — le contrôle horaire est peut-être arrêté";
+        + " — le contrôle automatique est peut-être arrêté";
     } else {
       status.className = "hero-status err";
       status.innerHTML = '<span class="dot err"></span>Poste injoignable';
@@ -1151,8 +1160,8 @@
     var pl = data.plays || [];
     var buys = pl.filter(function(p){ return p.eventType === "achat"; }).length;
     document.getElementById("pulseSys").textContent = checksResult.hasData ? (checksResult.okCount + "/" + checksResult.total) : "—";
-    document.getElementById("pulsePlays").textContent = String(pl.length - buys);
-    document.getElementById("pulseBuys").textContent = String(buys);
+    document.getElementById("pulsePlays").textContent = data.plays ? String(pl.length - buys) : "—";
+    document.getElementById("pulseBuys").textContent = data.plays ? String(buys) : "—";
   }
 
   function showCachedFallback(){
@@ -1169,16 +1178,38 @@
     document.getElementById("refreshLabel").textContent = "Hors ligne · appuyer pour réessayer";
   }
 
+  // Code d'accès : gardé sur cet appareil, vérifié par le serveur à chaque demande
+  function authHeaders(){
+    var c = lsGet(CODE_KEY);
+    return c ? { "Authorization": "Bearer " + encodeURIComponent(c) } : {};
+  }
+  function askCode(){ openChat(); if(!hasCode()) renderGate(); }
+  function forgetCode(){
+    lsSet(CODE_KEY, "");
+    lsSet(CACHE_KEY, "");             // les achats en mémoire partent avec le code
+    setAccess(false);
+  }
+
   function refresh(){
     if(isRefreshing) return;
     setRefreshing(true);
-    fetch(STATUS_URL, { method: "GET", cache: "no-store" })
+    var note = "";
+    fetch(STATUS_URL, { method: "GET", cache: "no-store", headers: authHeaders() })
+      .then(function(r){
+        if(r.status === 401 || r.status === 429){
+          if(r.status === 401){ forgetCode(); note = "Code d'accès refusé. Entre-le à nouveau."; }
+          else note = "Trop d'essais. Les achats reviennent dans 15 minutes.";
+          return fetch(STATUS_URL, { cache: "no-store" });   // état public, sans les achats
+        }
+        return r;
+      })
       .then(function(r){
         if(!r.ok) throw new Error("HTTP " + r.status);
         return r.json();
       })
       .then(function(data){
-        setBanner("");
+        setBanner(note);
+        setAccess(data.access === true);
         recordHistory(data.checks);
         applyData(data);
         lsSet(CACHE_KEY, JSON.stringify({ savedAt: new Date().toISOString(), data: data }));
@@ -1332,6 +1363,61 @@
     loadJson(LOCAL_URL, function(d){ if(d && Array.isArray(d.pistes) && d.pistes.length) renderLocal(d); });
   }
 
+  // --- Notifications : proposées seulement après le code d'accès ---
+  // Le serveur n'écrit qu'aux appareils qu'il a enregistrés avec le code.
+  var access = false, oneSignal = null, sdkAsked = false, deviceId = "", saving = false;
+  function button(text, disabled){
+    var b = document.getElementById("subscribeBtn");
+    b.textContent = text; b.disabled = !!disabled;
+  }
+  function setAccess(ok){
+    access = ok;
+    if(!ok){ deviceId = ""; button("Entrer le code d'accès"); return; }
+    if(deviceId) return;
+    if(!oneSignal) button("Activer les notifications", sdkAsked);
+    loadPush();
+    syncDevice();
+  }
+  function loadPush(){
+    if(sdkAsked) return;
+    sdkAsked = true;
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    OneSignalDeferred.push(async function(OneSignal){
+      try {
+        await OneSignal.init({ appId: "5798010b-42f1-4929-bbd9-f8295f0a13bf" });
+        oneSignal = OneSignal;
+        OneSignal.User.PushSubscription.addEventListener("change", syncDevice);
+        if(access) button("Activer les notifications");
+        syncDevice();
+      } catch(e){ button("Notifications indisponibles ici", true); }
+    });
+    var sc = document.createElement("script");
+    sc.src = "https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js";
+    sc.onerror = function(){ sdkAsked = false; button("Activer les notifications"); };
+    document.head.appendChild(sc);
+  }
+  function syncDevice(){
+    if(!access || !oneSignal || saving) return;
+    var sub = oneSignal.User.PushSubscription;
+    if(!sub.optedIn || !sub.id || sub.id === deviceId) return;
+    var id = sub.id;
+    saving = true;
+    fetch(API + "/watchtower/devices", {
+      method: "POST",
+      headers: Object.assign({ "Content-Type": "application/json" }, authHeaders()),
+      body: JSON.stringify({ id: id })
+    })
+      .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); deviceId = id; button("Notifications activées", true); })
+      .catch(function(){ button("Réessayer d'activer les notifications"); })
+      .then(function(){ saving = false; });
+  }
+  function onSubscribe(){
+    if(!access){ askCode(); return; }
+    if(!oneSignal){ loadPush(); return; }
+    if(oneSignal.User.PushSubscription.optedIn){ syncDevice(); return; }
+    oneSignal.User.PushSubscription.optIn();
+  }
+
   // Rafraîchissement manuel
   document.getElementById("refreshBtn").addEventListener("click", refresh);
 
@@ -1377,8 +1463,8 @@
   window.addEventListener("offline", function(){ setBanner("Hors ligne — reconnexion en attente"); });
   window.addEventListener("online", function(){ setBanner(""); refresh(); });
 
-  // --- Chat avec Qwen (via n8n : la clé Alibaba n'est jamais dans cette page) ---
-  var CHAT_URL = "https://aventicum-quest-api.vollenweiderbjorn.workers.dev/webhook/aventicum-watchtower-chat";
+  // --- Chat avec Qwen (via le serveur Cloudflare : la clé Alibaba n'est jamais dans cette page) ---
+  var CHAT_URL = API + "/aventicum-watchtower-chat";
   var CODE_KEY = "aq-watchtower-chat-code";
   var MODE_KEY = "aq-watchtower-chat-mode";
   var MAX_SENT = 12;                  // derniers messages envoyés au modèle
@@ -1474,7 +1560,7 @@
     var f = document.createElement("form");
     f.className = "gate";
     f.innerHTML = '<p class="gate-title">Code d\'accès</p>'
-      + '<p class="gate-text">Ce chat utilise ton quota Qwen. Entre le code une fois, il reste sur cet appareil.</p>'
+      + '<p class="gate-text">Il protège les achats, les parties, le chat et les notifications. Entre-le une fois, il reste sur cet appareil.</p>'
       + '<input id="gateInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Code d\'accès">'
       + '<button class="gate-btn" type="submit">Valider</button>'
       + (msg ? '<p class="gate-err" role="alert">' + escapeHtml(msg) + '</p>' : '');
@@ -1482,15 +1568,27 @@
       e.preventDefault();
       var v = document.getElementById("gateInput").value.trim();
       if(!v) return;
-      lsSet(CODE_KEY, v);
-      showEmpty();
-      updateSend();
-      chatInput.focus();
+      checkCode(v, f.querySelector("button"));
     });
     chatLog.appendChild(f);
     updateSend();
   }
 
+  function checkCode(v, btn){
+    btn.disabled = true; btn.textContent = "Vérification…";
+    fetch(STATUS_URL, { cache: "no-store", headers: { "Authorization": "Bearer " + encodeURIComponent(v) } })
+      .then(function(r){
+        if(r.status === 200) return r.json().then(function(d){
+          if(d.access !== true) throw new Error("accès");
+          lsSet(CODE_KEY, v);
+          showEmpty(); updateSend(); closeChat(); refresh();
+          showToast("Code accepté");
+        });
+        renderGate(r.status === 429 ? "Trop d'essais. Réessaie dans 15 minutes."
+          : r.status === 401 ? "Code refusé. Vérifie-le et recommence." : "Le serveur a un problème (erreur " + r.status + ").");
+      })
+      .catch(function(){ renderGate("Impossible de joindre le serveur. Vérifie ta connexion."); });
+  }
   function hasCode(){ return !!lsGet(CODE_KEY); }
   function updateSend(){
     chatSend.disabled = chatBusy || !hasCode() || !chatInput.value.trim();
@@ -1508,8 +1606,9 @@
     chatInput.value = text;
     autosize();
     if(status === 401){
-      lsSet(CODE_KEY, "");
+      forgetCode();
       renderGate("Code refusé. Vérifie-le et recommence.");
+      refresh();
       return;
     }
     var msg = (data && typeof data.error === "string" && data.error) ? data.error : "";
@@ -1633,37 +1732,12 @@
   }
   setMode(chatMode);
 
+  document.getElementById("subscribeBtn").addEventListener("click", onSubscribe);
   loadAi();
   loadContent();
   loadAgents();
   refresh();
   startPolling();
-
-  // --- OneSignal push ---
-  window.OneSignalDeferred = window.OneSignalDeferred || [];
-  var subscribeBtn = document.getElementById("subscribeBtn");
-
-  function updateSubscribeButton(OneSignal){
-    var subscribed = OneSignal.User.PushSubscription.optedIn;
-    if(subscribed){
-      subscribeBtn.textContent = "Notifications activées";
-      subscribeBtn.disabled = true;
-    } else {
-      subscribeBtn.textContent = "Activer les notifications";
-      subscribeBtn.disabled = false;
-    }
-  }
-
-  OneSignalDeferred.push(async function(OneSignal){
-    await OneSignal.init({ appId: "5798010b-42f1-4929-bbd9-f8295f0a13bf" });
-    updateSubscribeButton(OneSignal);
-    OneSignal.User.PushSubscription.addEventListener("change", function(){
-      updateSubscribeButton(OneSignal);
-    });
-    subscribeBtn.addEventListener("click", function(){
-      OneSignal.Notifications.requestPermission();
-    });
-  });
 
   if("serviceWorker" in navigator){
     navigator.serviceWorker.register("/OneSignalSDKWorker.js");
