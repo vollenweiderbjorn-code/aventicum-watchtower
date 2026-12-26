@@ -1,19 +1,37 @@
 {
-  "name": "Aventicum Quest — Watchtower",
+  "name": "Watchtower",
   "short_name": "Watchtower",
-  "description": "Poste de contrôle Aventicum Quest : statut des systèmes, parties jouées, achats et incidents.",
+  "description": "Poste de contrôle d'Aventicum Quest.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "categories": ["productivity", "utilities"],
-  "background_color": "#141110",
-  "theme_color": "#141110",
+  "categories": [
+    "productivity",
+    "utilities"
+  ],
+  "background_color": "#122b1e",
+  "theme_color": "#122b1e",
   "lang": "fr",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
