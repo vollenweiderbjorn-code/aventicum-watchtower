@@ -2,7 +2,7 @@
 
 App de suivi d'Aventicum Quest : https://watchtower.aventicumquest.ch
 
-- `index.html` : l'app (Accueil, Ventes, Parties, Système, Assistant), sans dépendance ni étape de construction
+- `index.html` : l'app (Accueil, Ventes, Parties, Système, Idées), sans dépendance ni étape de construction
 - `OneSignalSDKWorker.js` : notifications et ouverture hors réseau
 - `widget.js` : widget iPhone pour Scriptable
 - `scripts/` et `data/` : résumé du matin, diagnostic, posts et veille, écrits par GitHub Actions

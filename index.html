@@ -112,17 +112,12 @@ dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);font-size:16px
 .sk{border-radius:22px;background:linear-gradient(100deg,var(--card) 30%,var(--card2) 50%,var(--card) 70%) 0 0/220% 100%;animation:sk 1.3s linear infinite}
 @keyframes sk{to{background-position:-220% 0}}
 .empty{text-align:center;padding:26px 10px}.empty svg{width:92px;height:92px;color:var(--gold)}.empty b{display:block;font-size:19px;margin:8px 0 4px}
-.chat{display:grid;gap:10px}.m{max-width:86%;padding:11px 15px;border-radius:20px;overflow-wrap:anywhere}.m.u{justify-self:end;background:var(--gold);color:var(--onGold);border-bottom-right-radius:6px}.m.b{background:var(--card);border-bottom-left-radius:6px}
-.comp{display:flex;gap:8px;align-items:center}.comp input{flex:1;height:48px;border-radius:24px;border:1px solid var(--line);background:var(--card);padding:0 18px;font-size:16px}
-.send{width:48px;height:48px;border-radius:24px;background:var(--gold);color:var(--onGold);display:grid;place-items:center;flex:none}
 .lock{position:absolute;inset:0;background:#0f2a1c;color:#fff;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:12px}.lock.on{display:flex}.lock #lockE{min-height:24px;font-weight:600;color:#ffd9a0}
 .lock svg.eagle{width:190px;height:190px;color:#d5ab4e}.lock h2{font-size:28px;letter-spacing:-.02em}.lock input{width:100%;max-width:300px;height:54px;border-radius:16px;border:0;background:#fff;color:#17150f;text-align:center;font-size:18px}.lock .btn{max-width:300px;background:#d5ab4e;color:#17130a}
 .by{margin-top:10px}.list,.steps{margin:10px 0 0;padding-left:22px;display:grid;gap:6px}.steps{margin:0;gap:12px}
 .inc{padding:14px 0;border-top:1px solid var(--line)}h2+.inc{border-top:0;padding-top:0}.it{font-weight:650;display:flex;gap:8px;align-items:center}.msg{margin-top:6px;font-size:15px;overflow-wrap:anywhere}
-.asks{display:grid;gap:8px;justify-items:start}.lnk{display:grid;place-content:center;text-decoration:none;margin-top:14px;font-size:16px}
-.m p{margin:0 0 8px}.m ul,.m ol{margin:0 0 8px;padding-left:20px}.m>:last-child{margin-bottom:0}.m.er{color:var(--err)}
-.typ{display:flex;gap:5px;padding:16px}.typ i{width:8px;height:8px;border-radius:4px;background:var(--mute);animation:ty 1.1s infinite}.typ i:nth-child(2){animation-delay:.15s}.typ i:nth-child(3){animation-delay:.3s}@keyframes ty{0%,70%,100%{opacity:.3}35%{opacity:1}}
-button:disabled{opacity:.55}
+.lnk{display:grid;place-content:center;text-decoration:none;margin-top:14px;font-size:16px}
+button:disabled{opacity:.55}.res{margin-top:12px;font-size:15px;overflow-wrap:anywhere}.res.err{color:var(--err)}
 body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:#122b1e;z-index:40}
 @media(min-width:900px){
   .app{flex-direction:row}
@@ -160,7 +155,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 const API = "https://aventicum-quest-api.vollenweiderbjorn.workers.dev";
 const DATA = "https://raw.githubusercontent.com/vollenweiderbjorn-code/aventicum-watchtower/main/data/";
 const ONESIGNAL = "5798010b-42f1-4929-bbd9-f8295f0a13bf";
-const K = { code: "aq-watchtower-chat-code", mode: "aq-watchtower-chat-mode", data: "aq-wt-data-1", test: "aq-wt-test", device: "aq-wt-device" };
+const K = { code: "aq-watchtower-chat-code", data: "aq-wt-data-1", test: "aq-wt-test", device: "aq-wt-device" };
 const Z = "Europe/Zurich", DAY = 864e5, REFRESH = 60e3, ORDERS_EVERY = 5 * 60e3;
 
 const $ = (s) => document.querySelector(s);
@@ -169,7 +164,7 @@ const get = (k) => { try { return localStorage.getItem(k) || ""; } catch { retur
 const set = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} };
 
 /* ---------- icônes ---------- */
-const P = {home:'M3 11l9-8 9 8M5.500 9.500V20h13V9.500',sales:'M4 20V11M10 20V4M16 20v-7M21 20H3',play:'M4 21V4l8 3 8-3v12l-8 3-8-3',sys:'M3 12h4l3-8 4 16 3-8h4',chat:'M4 5h16v11H10l-5 4v-4H4z',gear:'M4 7h10M18 7h2M4 17h2M10 17h10M16 4.500v5M8 14.500v5',x:'M6 6l12 12M18 6L6 18',ok:'M5 13l4.500 4.500L19 7',warn:'M12 5v9M12 18.500v.1',bag:'M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0',mail:'M3 6h18v12H3zM3 7l9 7 9-7',find:'M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13M15.500 15.500L21 21',up:'M12 19V5M5 12l7-7 7 7',clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3.500 2',bell:'M6 16V10a6 6 0 0 1 12 0v6l2 2H4zM10 21h4',gift:'M4 9h16v4H4zM6 13v7h12v-7M12 9v11M12 9c-5 0-5-5-2-5 1.500 0 2 3 2 5 0-2 .5-5 2-5 3 0 3 5-2 5',down:'M12 4v11M7 11l5 5 5-5M4 20h16',lock:'M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3'};
+const P = {home:'M3 11l9-8 9 8M5.500 9.500V20h13V9.500',sales:'M4 20V11M10 20V4M16 20v-7M21 20H3',play:'M4 21V4l8 3 8-3v12l-8 3-8-3',sys:'M3 12h4l3-8 4 16 3-8h4',ideas:'M9 17h6M10 20.500h4M8.500 14a6 6 0 1 1 7 0l-.500 3h-6z',gear:'M4 7h10M18 7h2M4 17h2M10 17h10M16 4.500v5M8 14.500v5',x:'M6 6l12 12M18 6L6 18',ok:'M5 13l4.500 4.500L19 7',warn:'M12 5v9M12 18.500v.1',bag:'M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0',mail:'M3 6h18v12H3zM3 7l9 7 9-7',find:'M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13M15.500 15.500L21 21',up:'M12 19V5M5 12l7-7 7 7',clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3.500 2',bell:'M6 16V10a6 6 0 0 1 12 0v6l2 2H4zM10 21h4',gift:'M4 9h16v4H4zM6 13v7h12v-7M12 9v11M12 9c-5 0-5-5-2-5 1.500 0 2 3 2 5 0-2 .5-5 2-5 3 0 3 5-2 5',down:'M12 4v11M7 11l5 5 5-5M4 20h16',lock:'M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3'};
 const I = (n) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
 const E = '<svg class="eagle" aria-hidden="true"><use href="#eagle"/></svg>';
 const dot = (k) => `<span class="dot ${k}">${I(k === "ok" ? "ok" : k === "err" ? "x" : "warn")}</span>`;
@@ -197,15 +192,13 @@ const LANG = { fr: "Français", de: "Allemand", en: "Anglais" };
 const FORM = { famille: "Forfait Famille", individuel: "Individuel", cadeau: "Bon cadeau", mixte: "Mixte", "": "Non précisé" };
 
 /* ---------- état ---------- */
-let D = {}, tab = "home", per = "jour", q = "", fD = "30", fF = "", fL = "", sub = "chat", lim = 20;
+let D = {}, tab = "home", per = "jour", q = "", fD = "30", fF = "", fL = "", sub = "posts", lim = 20;
 let busy = false, off = false, note = "", unlocked = false, sheet = null, back = null;
 const testOn = () => get(K.test) === "1";
-const log = []; let asking = false, draft = "";
-let mode = get(K.mode) === "precis" ? "precis" : "rapide";
 
 /* ---------- serveur ---------- */
 async function api(path, body, code = get(K.code)) {
-  const c = new AbortController(), t = setTimeout(() => c.abort(), body && path.includes("chat") ? 70e3 : 20e3);
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 20e3);
   let r;
   try {
     r = await fetch(API + path, { method: body ? "POST" : "GET", cache: "no-store", signal: c.signal,
@@ -368,46 +361,26 @@ sys() {
   ${diag ? `<section class="card"><h2>Diagnostic automatique</h2><p style="font-weight:650">${esc(diag.titre)}</p><p style="margin-top:6px">${esc(diag.resume)}</p>${(diag.problemes || []).map((p) => `<div class="inc"><p class="it">${dot((ST[p.statut] || ["warn"])[0])}${esc(p.probleme)}</p><p class="mute sm">${(ST[p.statut] || ["", "À surveiller"])[1]}</p>${p.cause ? `<p style="margin-top:6px">Cause probable : ${esc(p.cause)}</p>` : ""}${p.correctif ? `<p style="margin-top:6px"><b>À faire.</b> ${esc(p.correctif)}</p>` : ""}</div>`).join("")}${by(diag, "Analysé")}</section>` : ""}
   <section class="card"><h2>Journal des erreurs</h2>${s.journal.length ? s.journal.map((e) => `<div class="inc"><p style="font-weight:650">${esc(e.source)}, ${esc(e.etape)}</p><p class="mute sm">${when(e.quand)}</p><p class="msg">${esc(e.message)}</p></div>`).join("") : '<p class="mute">Aucune erreur.</p>'}</section>`;
 },
-chat() {
-  const s = `<div class="seg full" style="background:var(--card)">${[["chat", "Discuter"], ["posts", "Posts"], ["loc", "Avenches"]].map((x) => `<button data-a="sub:${x[0]}" aria-pressed="${sub === x[0]}">${x[1]}</button>`).join("")}</div>`;
-  if (sub === "posts") return head("Assistant") + s + ((D.posts?.posts || []).map((p, i) => `<section class="card"><h2>${esc(p.titre)}</h2><p class="mute sm">${esc(p.plateforme)}${p.moment ? ", " + esc(p.moment) : ""}</p><p class="post">${esc(p.texte)}</p><p class="sm" style="color:var(--goldink)">${esc((p.hashtags || []).join(" "))}</p>${p.visuel ? `<p class="mute sm" style="margin-top:8px">Visuel : ${esc(p.visuel)}</p>` : ""}<button class="btn alt" style="margin-top:14px" data-a="post:${i}">Copier le post</button></section>`).join("") + (D.posts?.posts ? `<div class="full">${by(D.posts)}</div>` : "") || `<section class="card full">${empty("Pas encore d'idées", "Elles arrivent chaque lundi matin.")}</section>`);
-  if (sub === "loc") return head("Assistant") + s + ((D.loc?.pistes || []).map((p) => `<section class="card"><h2>${esc(p.titre)}</h2><p class="mute sm">${esc(p.quand)}${p.lieu ? ", " + esc(p.lieu) : ""}, priorité ${esc(p.priorite || "moyenne")}</p><p style="margin:8px 0">${esc(p.pourquoi)}</p><p><b>À faire.</b> ${esc(p.action)}</p>${/^https:\/\/www\.avenches\.ch\//.test(p.url || "") ? `<a class="btn alt lnk" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Voir l'événement</a>` : ""}</section>`).join("") + (D.loc?.pistes ? `<div class="full">${by(D.loc, "Agenda d'Avenches, lu")}</div>` : "") || `<section class="card full">${empty("Pas encore de veille", "Elle arrive chaque mercredi matin.")}</section>`);
-  return head("Assistant") + s + `<div class="chat full" aria-live="polite">${log.length ? log.map((m) => (m[0] === "u" ? `<p class="m u">${esc(m[1])}</p>` : m[0] === "e" ? `<p class="m b er">${esc(m[1])}</p>` : `<div class="m b">${md(m[1])}</div>`)).join("") + (asking ? '<div class="m b typ" aria-label="L\'assistant réfléchit"><i></i><i></i><i></i></div>' : "") : `<div style="padding:10px 4px 4px"><p style="font-size:24px;font-weight:720;letter-spacing:-.02em;line-height:1.15">Que veux-tu savoir ?</p><p class="mute" style="margin-top:6px">Je lis les chiffres et les pannes, jamais les noms, les emails ni les codes.</p></div>`}</div>
-  ${log.length ? "" : `<div class="full asks">${ASK.map((a) => `<button class="chip" data-a="ask:${esc(a)}">${esc(a)}</button>`).join("")}</div>`}
-  <form class="comp full" id="cf"><input id="ci" placeholder="Pose ta question" aria-label="Ta question" autocomplete="off" maxlength="1500" enterkeyhint="send" value="${esc(draft)}"><button class="send" aria-label="Envoyer" ${asking ? "disabled" : ""}>${I("up")}</button></form><div class="full"><div class="seg" style="max-width:260px;background:var(--card)">${[["rapide", "Rapide"], ["precis", "Précis"]].map((m) => `<button data-a="mode:${m[0]}" aria-pressed="${mode === m[0]}">${m[1]}</button>`).join("")}</div></div>`;
+ideas() {
+  const s = `<div class="seg full" style="background:var(--card)">${[["posts", "Posts"], ["loc", "Avenches"]].map((x) => `<button data-a="sub:${x[0]}" aria-pressed="${sub === x[0]}">${x[1]}</button>`).join("")}</div>`;
+  if (sub === "posts") return head("Idées") + s + ((D.posts?.posts || []).map((p, i) => `<section class="card"><h2>${esc(p.titre)}</h2><p class="mute sm">${esc(p.plateforme)}${p.moment ? ", " + esc(p.moment) : ""}</p><p class="post">${esc(p.texte)}</p><p class="sm" style="color:var(--goldink)">${esc((p.hashtags || []).join(" "))}</p>${p.visuel ? `<p class="mute sm" style="margin-top:8px">Visuel : ${esc(p.visuel)}</p>` : ""}<button class="btn alt" style="margin-top:14px" data-a="post:${i}">Copier le post</button></section>`).join("") + (D.posts?.posts ? `<div class="full">${by(D.posts)}</div>` : "") || `<section class="card full">${empty("Pas encore d'idées", "Elles arrivent chaque lundi matin.")}</section>`);
+  return head("Idées") + s + ((D.loc?.pistes || []).map((p) => `<section class="card"><h2>${esc(p.titre)}</h2><p class="mute sm">${esc(p.quand)}${p.lieu ? ", " + esc(p.lieu) : ""}, priorité ${esc(p.priorite || "moyenne")}</p><p style="margin:8px 0">${esc(p.pourquoi)}</p><p><b>À faire.</b> ${esc(p.action)}</p>${/^https:\/\/www\.avenches\.ch\//.test(p.url || "") ? `<a class="btn alt lnk" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Voir l'événement</a>` : ""}</section>`).join("") + (D.loc?.pistes ? `<div class="full">${by(D.loc, "Agenda d'Avenches, lu")}</div>` : "") || `<section class="card full">${empty("Pas encore de veille", "Elle arrive chaque mercredi matin.")}</section>`);
 },
 };
-const ASK = ["Comment se passe la semaine ?", "Y a-t-il un problème à régler ?", "Résume les incidents récents", "Quelle langue joue le plus ?"];
-
-// Markdown minimal. Le texte est échappé AVANT d'être mis en forme.
-function md(text) {
-  const inl = (s) => s.replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
-  let out = "", list = "", para = [];
-  const flush = () => { if (para.length) out += `<p>${inl(para.join("<br>"))}</p>`; para = []; }, end = () => { if (list) out += `</${list}>`; list = ""; };
-  for (const line of esc(text).replace(/\r/g, "").split("\n")) {
-    let m;
-    if (!line.trim()) { flush(); end(); }
-    else if ((m = /^\s*(?:([-*•])|\d+[.)])\s+(.*)$/.exec(line))) { flush(); const k = m[1] ? "ul" : "ol"; if (list !== k) { end(); out += `<${k}>`; list = k; } out += `<li>${inl(m[2])}</li>`; }
-    else if ((m = /^#{1,4}\s+(.*)$/.exec(line))) { flush(); end(); out += `<p><b>${inl(m[1])}</b></p>`; }
-    else { end(); para.push(line); }
-  }
-  flush(); end(); return out;
-}
-
 /* ---------- rendu ---------- */
-const TABS = [["home", "Accueil"], ["sales", "Ventes"], ["play", "Parties"], ["sys", "Système"], ["chat", "Assistant"]];
+const TABS = [["home", "Accueil"], ["sales", "Ventes"], ["play", "Parties"], ["sys", "Système"], ["ideas", "Idées"]];
 const ready = () => D.sum && D.orders && D.sys;
 function draw(an) {
   $("#nav").innerHTML = `<div class="brand">${E}Watchtower</div>` + TABS.map((t) => `<button data-a="tab:${t[0]}" ${t[0] === tab ? 'aria-current="page"' : ""}>${I(t[0])}${t[1]}</button>`).join("");
   const p = $("#page"), x = $("#chips")?.scrollLeft, name = TABS.find((t) => t[0] === tab)[1];
-  p.innerHTML = tab === "chat" || ready() ? V[tab]()
+  p.innerHTML = tab === "ideas" || ready() ? V[tab]()
     : head(name) + (off || note ? `<section class="card full">${empty("Pas encore de données", "Il faut du réseau pour la première ouverture.", '<button class="btn" style="margin-top:16px" data-a="retry">Réessayer</button>')}</section>` : [214, 300, 130, 190].map((h) => `<div class="sk" style="height:${h}px" aria-hidden="true"></div>`).join(""));
   if (x && $("#chips")) $("#chips").scrollLeft = x;
   if (an) { p.classList.remove("anim"); void p.offsetWidth; p.classList.add("anim"); }
 }
-// mise à jour en arrière-plan : ne dérange jamais une saisie ni une conversation
+// mise à jour en arrière-plan : ne dérange jamais une saisie
 function soft() {
-  if (["q", "ci"].includes(document.activeElement?.id) || (tab === "chat" && sub === "chat")) return;
+  if (document.activeElement?.id === "q") return;
   draw();
 }
 function toast(t) { const e = $("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 2600); }
@@ -464,7 +437,7 @@ const S = {
       error: `<p class="mute" style="margin-bottom:12px">${esc(push.msg || "Le service de notifications ne répond pas.")}</p>${b("Réessayer", "pushon")}`,
       denied: '<p class="mute">Les notifications sont bloquées. Sur l\'iPhone, ouvre Réglages, puis Notifications, puis Watchtower, et autorise-les. Reviens ensuite ici.</p>',
       ready: `<p class="mute" style="margin-bottom:12px">Une alerte pour chaque vente, panne et retour à la normale. Jamais de nom, d'email ni de code.</p>${b("Activer les notifications", "pushon")}`,
-      on: N.map(([k, n]) => `<button class="row" role="switch" aria-checked="${!!push.prefs?.[k]}" data-a="notif:${k}"><span class="g t">${n}</span><span class="sw"></span></button>`).join("") + '<button class="btn alt" style="margin-top:10px" data-a="pushtest">Envoyer un test</button>',
+      on: N.map(([k, n]) => `<button class="row" role="switch" aria-checked="${!!push.prefs?.[k]}" data-a="notif:${k}"><span class="g t">${n}</span><span class="sw"></span></button>`).join("") + '<button class="btn alt" style="margin-top:10px" data-a="pushtest">Envoyer un test</button>' + (push.res ? `<p class="res ${push.res[0]}" role="status">${esc(push.res[1])}</p>` : ""),
     }[push.state];
     open_("settings", "Réglages", card("<h2>Notifications</h2>" + push_) + card("<h2>Affichage</h2>" + `<button class="row" role="switch" aria-checked="${testOn()}" data-a="test"><span class="g"><span class="t">Ventes test</span><span class="d">Montre aussi les paiements sans argent réel${D.sum ? ` (${D.sum.commandesTest})` : ""}.</span></span><span class="sw"></span></button>`)
       + card("<h2>App</h2>" + act("down", "Installer sur l'iPhone", "Les étapes, une par une", "", "", "install") + act("home", "Installer le widget", "Avec l'app Scriptable", "", "", "widgets") + act("lock", "Verrouiller cet appareil", "Efface le code et les données retenues ici", "", "", "lockask"))
@@ -482,18 +455,6 @@ let scriptText = "";
 async function script() { try { const r = await fetch("/widget.js", { cache: "no-cache" }); if (r.ok) scriptText = await r.text(); } catch {} }
 
 /* ---------- actions ---------- */
-async function ask(t) {
-  t = t.trim(); if (!t || asking) return;
-  asking = true; draft = ""; if (log.at(-1)?.[0] === "e") log.pop();
-  log.push(["u", t]); draw(); bottom();
-  try {
-    const r = await api("/aventicum-watchtower-chat", { mode, messages: log.filter((m) => m[0] !== "e").slice(-12).map((m) => ({ role: m[0] === "u" ? "user" : "assistant", content: m[1] })) });
-    log.push(["b", r.reply || "Pas de réponse."]);
-  } catch (e) { log.pop(); log.push(["e", e.msg || "L'assistant n'a pas répondu."]); draft = t; }
-  asking = false;
-  if (tab === "chat" && sub === "chat") { draw(); bottom(); }
-}
-const bottom = () => { const m = $("#main"); m.scrollTop = m.scrollHeight; };
 async function resend(code, btn) {
   btn.disabled = true; btn.textContent = "Envoi…";
   try { await api("/watchtower/orders/resend", { code }); close_(); toast("Email renvoyé"); refresh(true); }
@@ -506,12 +467,10 @@ function go(a, el) {
     case "tab": tab = v; close_(); draw(1); $("#main").scrollTop = 0; break;
     case "per": per = v; draw(); break;
     case "sub": sub = v; draw(1); break;
-    case "mode": mode = v; set(K.mode, v); draft = $("#ci")?.value || ""; draw(); break;
     case "more": lim += 30; draw(); break;
     case "fD": fD = v; lim = 20; draw(); break;
     case "fF": fF = fF === v ? "" : v; lim = 20; draw(); break;
     case "fL": fL = fL === v ? "" : v; lim = 20; draw(); break;
-    case "ask": ask(v); break;
     case "copy": copy(v, "Code copié"); break;
     case "post": { const p = D.posts.posts[v]; copy(p.texte + (p.hashtags?.length ? "\n\n" + p.hashtags.join(" ") : ""), "Post copié"); break; }
     case "script": scriptText ? copy(scriptText, "Script copié") : (toast("Une seconde, le script arrive…"), script()); break;
@@ -539,7 +498,7 @@ function loadPush() {
   window.OneSignalDeferred = window.OneSignalDeferred || [];
   window.OneSignalDeferred.push(async (o) => {
     try { await o.init({ appId: ONESIGNAL }); OS = o; o.User.PushSubscription.addEventListener("change", pushState); pushState(); }
-    catch (e) { setPush("error", "Le service de notifications a refusé cette page."); }
+    catch (e) { setPush("error", "Le service de notifications a refusé cette page : " + (e?.message || e)); }
   });
   const s = document.createElement("script");
   s.src = "https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js";
@@ -566,10 +525,11 @@ async function pushOn() {
   // iOS exige que la demande parte directement du toucher
   const p = OS.User.PushSubscription.optedIn ? null : OS.User.PushSubscription.optIn();
   setPush("loading");
-  try { await p; } catch {}
+  let why = ""; try { await p; } catch (e) { why = e?.message || String(e); }
   for (let i = 0; i < 20 && Notification.permission === "granted" && !OS.User.PushSubscription.id; i++) await new Promise((r) => setTimeout(r, 500));
   await pushState();
   if (push.state === "on") toast("Notifications activées");
+  else if (push.state === "ready") setPush("error", "L'activation n'a pas abouti" + (why ? " : " + why : `. Autorisation de l'iPhone : ${Notification.permission}, abonnement : ${OS.User.PushSubscription.id ? "créé" : "absent"}.`));
 }
 async function pref(k) {
   const v = !push.prefs[k]; push.prefs[k] = v; S.settings();
@@ -577,14 +537,17 @@ async function pref(k) {
   if (sheet === "settings") S.settings();
 }
 async function pushTest(btn) {
-  btn.disabled = true;
-  try { await api("/watchtower/devices/test", { id: get(K.device) }); toast("Test envoyé. Il arrive dans quelques secondes."); } catch (e) { toast(e.msg); }
-  btn.disabled = false;
+  btn.disabled = true; btn.textContent = "Envoi…";
+  try {
+    const r = await api("/watchtower/devices/test", { id: get(K.device) });
+    push.res = ["", r.livree ? "Envoyé et accepté par Apple. Si rien ne s'affiche, regarde si un mode Concentration est actif, et Réglages, Notifications, Watchtower." : "Envoyé à OneSignal, livraison pas encore confirmée. Attends une minute."];
+  } catch (e) { push.res = ["err", "Échec de l'envoi. " + e.msg]; }
+  if (sheet === "settings") S.settings();
 }
 
 /* ---------- code d'accès ---------- */
 function lock(msg = "") {
-  unlocked = false; set(K.code, ""); set(K.data, ""); D = {}; log.length = 0; q = draft = ""; off = false; note = "";
+  unlocked = false; set(K.code, ""); set(K.data, ""); D = {}; q = ""; push.res = null; off = false; note = "";
   close_(); $("#page").innerHTML = ""; $("#lock").classList.add("on"); $("#main").inert = $("#nav").inert = true; $("#lockE").textContent = msg; $("#code").value = "";
   // sans code : seulement l'état public des systèmes
   fetch(API + "/aventicum-watchtower-status", { cache: "no-store" }).then((r) => r.json()).then((d) => { const ok = d.checks.filter((c) => c.status === "ok").length; $("#lockS").textContent = `${ok} système${ok > 1 ? "s" : ""} sur ${d.checks.length} en ligne`; }).catch(() => {});
@@ -615,10 +578,9 @@ document.addEventListener("click", (e) => {
   const a = e.target.closest("[data-a]"); if (a) go(a.dataset.a, a);
 });
 document.addEventListener("input", (e) => {
-  if (e.target.id === "ci") draft = e.target.value;
   if (e.target.id === "q") { q = e.target.value; lim = 20; const s = e.target.selectionStart; draw(); const n = $("#q"); n.focus(); try { n.setSelectionRange(s, s); } catch {} }
 });
-document.addEventListener("submit", (e) => { e.preventDefault(); if (e.target.id === "cf") ask($("#ci").value); if (e.target.id === "lock") enter($("#code").value.trim()); });
+document.addEventListener("submit", (e) => { e.preventDefault(); if (e.target.id === "lock") enter($("#code").value.trim()); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") close_(); });
 document.addEventListener("focusout", () => setTimeout(() => window.scrollTo(0, 0), 50)); // iOS laisse la page décalée après le clavier
 document.addEventListener("visibilitychange", () => { if (!document.hidden && unlocked) { refresh(); pushState(); if (Date.now() - agents.t > 30 * 60e3) { agents.t = Date.now(); agents(); } } });
@@ -636,7 +598,7 @@ $("#shX").innerHTML = I("x"); $("#shX").onclick = close_; $("#shade").onclick = 
   m.addEventListener("touchend", async () => { const go_ = d > 54; y = null; d = 0; if (!go_) { p.style.height = 0; return; } p.textContent = "Actualisation…"; await Promise.all([refresh(true), agents()]); p.style.height = 0; if (!off && !note) toast("À jour"); }); }
 
 /* ---------- démarrage ---------- */
-["aq-watchtower-cache", "aq-watchtower-history", "aq-watchtower-collapsed"].forEach((k) => set(k, "")); // restes de l'ancienne version
+["aq-watchtower-chat-mode", "aq-watchtower-cache", "aq-watchtower-history", "aq-watchtower-collapsed"].forEach((k) => set(k, "")); // restes de l'ancienne version
 { const t = new URLSearchParams(location.search).get("go"); if (TABS.some((x) => x[0] === t)) tab = t; if (location.search) history.replaceState(null, "", "/"); }
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/OneSignalSDKWorker.js").catch(() => {});
 get(K.code) ? unlock() : lock();
