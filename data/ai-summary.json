@@ -1,12 +1,10 @@
 {
-  "generatedAt": "2026-12-25T12:40:25Z",
-  "model": "qwen3.8-flash",
-  "level": "ok",
-  "headline": "Tous les systèmes opérationnels, incidents récents résolus ou anciens",
-  "summary": "Les quatre systèmes critiques (sites, emails et commandes) sont en état de fonctionnement normal. Les relevés datent de moins de 45 minutes, assurant une surveillance à jour. Aucun incident actif n'est détecté, les erreurs signalées ayant été corrigées ou étant trop anciennes pour nécessiter une action immédiate.",
-  "actions": [],
-  "usage": {
-    "input": 1315,
-    "output": 106
-  }
+  "generatedAt": "2026-12-26T11:58:09Z",
+  "model": null,
+  "level": "unreachable",
+  "headline": "Poste de contrôle injoignable",
+  "summary": "Le serveur du Watchtower n'a pas répondu au moment du résumé. Cloudflare a peut-être une panne.",
+  "actions": [
+    "Regarder cloudflarestatus.com, puis le Worker aventicum-quest-api dans Cloudflare."
+  ]
 }
