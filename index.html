@@ -429,14 +429,14 @@ const S = {
       + card(`<dl><dt>Disponibilité</dt><dd>${s.disponibilite === null ? "pas encore mesurée" : String(s.disponibilite).replace(".", ",") + " %"}</dd><dt>Contrôles</dt><dd>${s.controles.toLocaleString("fr-CH")} en 30 jours</dd><dt>Dernier contrôle</dt><dd>${when(s.verifie)}</dd><dt>Dernière panne</dt><dd>${mine[0] ? when(mine[0].debut) : "aucune"}</dd></dl>`));
   },
   settings() {
-    const N = [["sale", "Chaque vente"], ["outage", "Chaque panne"], ["recovery", "Retour à la normale"], ["play", "Partie lancée"]], b = (t, a) => `<button class="btn" data-a="${a}">${t}</button>`;
+    const N = [["outage", "Quelque chose ne va pas"], ["sale", "Quelqu'un a acheté"], ["play", "Quelqu'un a lancé une partie"]], b = (t, a) => `<button class="btn" data-a="${a}">${t}</button>`;
     const push_ = {
       install: `<p class="mute" style="margin-bottom:12px">Sur iPhone, les notifications marchent seulement depuis l'app installée.</p>${b("Voir comment l'installer", "install")}`,
       unsupported: '<p class="mute">Ce navigateur ne permet pas les notifications.</p>',
       loading: '<p class="mute">Connexion au service de notifications…</p>',
       error: `<p class="mute" style="margin-bottom:12px">${esc(push.msg || "Le service de notifications ne répond pas.")}</p>${b("Réessayer", "pushon")}`,
       denied: '<p class="mute">Les notifications sont bloquées. Sur l\'iPhone, ouvre Réglages, puis Notifications, puis Watchtower, et autorise-les. Reviens ensuite ici.</p>',
-      ready: `<p class="mute" style="margin-bottom:12px">Une alerte pour chaque vente, panne et retour à la normale. Jamais de nom, d'email ni de code.</p>${b("Activer les notifications", "pushon")}`,
+      ready: `<p class="mute" style="margin-bottom:12px">Seulement si quelque chose ne va pas, si quelqu'un a acheté ou si quelqu'un a lancé une partie. Jamais de nom, d'email ni de code.</p>${b("Activer les notifications", "pushon")}`,
       on: N.map(([k, n]) => `<button class="row" role="switch" aria-checked="${!!push.prefs?.[k]}" data-a="notif:${k}"><span class="g t">${n}</span><span class="sw"></span></button>`).join("") + '<button class="btn alt" style="margin-top:10px" data-a="pushtest">Envoyer un test</button>' + (push.res ? `<p class="res ${push.res[0]}" role="status">${esc(push.res[1])}</p>` : ""),
     }[push.state];
     open_("settings", "Réglages", card("<h2>Notifications</h2>" + push_) + card("<h2>Affichage</h2>" + `<button class="row" role="switch" aria-checked="${testOn()}" data-a="test"><span class="g"><span class="t">Ventes test</span><span class="d">Montre aussi les paiements sans argent réel${D.sum ? ` (${D.sum.commandesTest})` : ""}.</span></span><span class="sw"></span></button>`)
@@ -497,7 +497,9 @@ function loadPush() {
   sdk = true; setPush("loading");
   window.OneSignalDeferred = window.OneSignalDeferred || [];
   window.OneSignalDeferred.push(async (o) => {
-    try { await o.init({ appId: ONESIGNAL }); OS = o; o.User.PushSubscription.addEventListener("change", pushState); pushState(); }
+    try { await o.init({ appId: ONESIGNAL }); OS = o;
+      if (o.config?.userConfig) o.config.userConfig.welcomeNotification = { disable: true }; // pas de message de bienvenue OneSignal
+      o.User.PushSubscription.addEventListener("change", pushState); pushState(); }
     catch (e) { setPush("error", "Le service de notifications a refusé cette page : " + (e?.message || e)); }
   });
   const s = document.createElement("script");
